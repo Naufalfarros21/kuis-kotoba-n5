@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Kuis Kotoba N5 &amp; N4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f5fa;
+        --surface: #ffffff;
+        --surface-2: #eceef6;
+        --ink: #1c2340;
+        --ink-soft: #5a6285;
+        --line: #d9dcea;
+        --accent: #d93a2b;
+        --accent-dark: #b02a1e;
+        --accent-soft: #fdecea;
+        /* Warna solid di belakang teks putih: di mode terang sama dengan
+           warna dasarnya, di mode gelap digelapkan lagi supaya teks putih
+           di atasnya tetap lolos kontras AA (≥ 4,5:1). */
+        --accent-solid: #d93a2b;
+        --accent-solid-hover: #b02a1e;
+        --good-solid: #166b42;
+        --bad-solid: #c22f22;
+        --indigo: #2b3a8f;
+        --indigo-soft: #e7eaf7;
+        --good: #166b42;
+        --good-soft: #e3f4ec;
+        --bad: #c22f22;
+        --bad-soft: #fbe9e7;
+        --shadow: 0 18px 40px rgba(28, 35, 64, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10131f;
+          --surface: #1a1e30;
+          --surface-2: #232842;
+          --ink: #eef0fa;
+          --ink-soft: #a6acc9;
+          --line: #333a5c;
+          --accent: #f0563f;
+          --accent-dark: #ff7a63;
+          --accent-soft: #3a2320;
+          --accent-solid: #c93a24;
+          --accent-solid-hover: #b02a1e;
+          --good-solid: #1d7a4f;
+          --bad-solid: #c22f22;
+          --indigo: #8ea0ff;
+          --indigo-soft: #262c4e;
+          --good: #4cc38a;
+          --good-soft: #17382a;
+          --bad: #ff7a6b;
+          --bad-soft: #3d211d;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .jp { font-family: "Noto Sans JP", "Plus Jakarta Sans", sans-serif; }
+
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 28px 18px 48px;
+      }
+
+      /* ---------- Header ---------- */
+      .masthead { text-align: center; margin-bottom: 22px; }
+      .masthead .kanji-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px; height: 58px;
+        border-radius: 16px;
+        background: var(--accent-solid);
+        color: #fff;
+        font-size: 30px;
+        font-weight: 900;
+        box-shadow: var(--shadow);
+        margin-bottom: 12px;
+      }
+      .masthead h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 5.5vw, 2.3rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .masthead h1 .jp { color: var(--accent-dark); }
+      .masthead p {
+        margin: 6px 0 0;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+
+      /* ---------- Card ---------- */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 26px 22px;
+      }
+      .hidden { display: none !important; }
+
+      /* ---------- Start screen ---------- */
+      .start-stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 18px 0 22px;
+      }
+      .stat {
+        flex: 1 1 120px;
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        text-align: center;
+      }
+      .stat .num { font-size: 1.35rem; font-weight: 800; color: var(--indigo); }
+      .stat .lbl { font-size: 0.8rem; color: var(--ink-soft); }
+      .howto { margin: 0 0 22px; padding-left: 20px; color: var(--ink-soft); font-size: 0.95rem; }
+      .howto li { margin-bottom: 4px; }
+
+      /* ---------- Pemilih level (N5 / N4) ---------- */
+      .level-picker {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .level-btn {
+        appearance: none;
+        font: inherit;
+        text-align: left;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 14px;
+        min-height: 56px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .level-btn:hover { border-color: var(--indigo); }
+      .level-btn .level-name { display: block; font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+      .level-btn .level-desc { display: block; font-size: 0.82rem; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+      .level-btn.is-active { border-color: var(--indigo); background: var(--indigo-soft); }
+      .level-btn.is-active .level-name { color: var(--indigo); }
+      .level-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--indigo);
+        background: var(--indigo-soft);
+        border-radius: 99px;
+        padding: 3px 10px;
+        margin-left: 6px;
+        vertical-align: 2px;
+      }
+
+      /* ---------- Pemilih mode (JP→ID / ID→JP) ---------- */
+      .mode-label {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: var(--ink-soft);
+        margin: 0 0 8px;
+      }
+      .mode-picker {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      @media (max-width: 760px) {
+        .mode-picker { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 560px) {
+        .mode-picker { grid-template-columns: 1fr; }
+      }
+      .mode-btn {
+        appearance: none;
+        font: inherit;
+        text-align: left;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 14px;
+        min-height: 56px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .mode-btn:hover { border-color: var(--indigo); }
+      .mode-btn .mode-dir { display: block; font-weight: 800; font-size: 1rem; line-height: 1.3; }
+      .mode-btn .mode-desc { display: block; font-size: 0.82rem; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+      .mode-btn.is-active { border-color: var(--accent); background: var(--accent-soft); }
+      .mode-btn.is-active .mode-dir { color: var(--accent-dark); }
+      .mode-hint {
+        margin: 0 0 18px;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .mode-hint strong { color: var(--ink); }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        border-radius: 12px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 13px 22px;
+        min-height: 48px;
+        transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--accent-solid); color: #fff; width: 100%; font-size: 1.05rem; }
+      .btn-primary:hover { background: var(--accent-solid-hover); }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        width: 100%;
+      }
+      .btn-ghost:hover { border-color: var(--ink-soft); }
+      .btn:focus-visible, .option:focus-visible, .mode-btn:focus-visible, .level-btn:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+      /* ---------- Quiz screen ---------- */
+      .btn-back {
+        appearance: none;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: transparent;
+        color: var(--ink-soft);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 7px 12px;
+        min-height: 36px;
+        cursor: pointer;
+        margin-bottom: 16px;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .btn-back:hover { border-color: var(--ink-soft); color: var(--ink); }
+      .btn-back:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+      .quiz-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+      .quiz-top .score-live { color: var(--indigo); font-weight: 800; }
+      .mode-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--accent-dark);
+        background: var(--accent-soft);
+        border-radius: 99px;
+        padding: 3px 10px;
+        margin-left: 8px;
+        vertical-align: 2px;
+      }
+      .progress {
+        height: 8px;
+        background: var(--surface-2);
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 10px 0 26px;
+      }
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 99px;
+        transition: width 0.35s ease;
+      }
+      .question-label {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin: 0 0 6px;
+      }
+      .question-word {
+        text-align: center;
+        margin: 0;
+        font-size: clamp(2.6rem, 11vw, 3.6rem);
+        font-weight: 900;
+        line-height: 1.15;
+      }
+      .question-reading {
+        text-align: center;
+        margin: 6px 0 26px;
+        color: var(--ink-soft);
+        font-size: 1rem;
+      }
+      .question-reading .romaji { font-style: italic; }
+      /* Di mode ID→JP soalnya kata Indonesia: hurufnya lebih kecil & bukan font JP,
+         dan baris bacaan disembunyikan karena isinya justru jawaban. */
+      .question-word.is-id {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: clamp(2rem, 9vw, 2.9rem);
+        text-transform: capitalize;
+      }
+      .question-reading.is-hidden { visibility: hidden; }
+      /* Di mode ketik, romaji adalah jawabannya — sembunyikan, kana tetap tampil. */
+      .question-reading.hide-romaji .romaji { display: none; }
+
+      /* ---------- Mode ketik ---------- */
+      .type-box { margin-top: 2px; }
+      .type-label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+      .type-row { display: flex; gap: 10px; }
+      .type-row input {
+        flex: 1 1 auto;
+        min-width: 0;
+        font: inherit;
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 12px 14px;
+        min-height: 52px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .type-row input:focus { outline: 3px solid var(--indigo); outline-offset: 1px; border-color: var(--indigo); }
+      .type-row input.is-correct { border-color: var(--good); background: var(--good-soft); }
+      .type-row input.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+      .type-row .btn { width: auto; flex: 0 0 auto; }
+      @media (max-width: 480px) {
+        .type-row { flex-direction: column; }
+        .type-row .btn { width: 100%; }
+      }
+      .type-tip { font-size: 0.85rem; color: var(--ink-soft); margin: 10px 0 0; }
+
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 480px) {
+        .options { grid-template-columns: 1fr; }
+      }
+      .option {
+        appearance: none;
+        font: inherit;
+        font-weight: 600;
+        text-align: left;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        min-height: 52px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .option:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
+      .option:disabled { cursor: default; opacity: 1; }
+      .option .letter {
+        flex: 0 0 auto;
+        width: 26px; height: 26px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--ink-soft);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 800;
+      }
+      .option.is-correct { border-color: var(--good); background: var(--good-soft); }
+      .option.is-correct .letter { background: var(--good-solid); color: #fff; }
+      .option.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+      .option.is-wrong .letter { background: var(--bad-solid); color: #fff; }
+      .option.is-dim { opacity: 0.75; }
+      /* Pilihan di mode ID→JP: kanji besar + kana kecil di bawahnya */
+      .option .opt-main { display: block; line-height: 1.3; }
+      .option .opt-sub { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); line-height: 1.3; }
+
+      .feedback {
+        margin-top: 18px;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        display: none;
+      }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--good-soft); color: var(--good); }
+      .feedback.bad { background: var(--bad-soft); color: var(--bad); }
+      .feedback strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+      .next-row { margin-top: 16px; display: none; }
+      .next-row.show { display: block; }
+
+      /* ---------- Rekor & riwayat (localStorage) ---------- */
+      .stats-panel { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+      .stats-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .stats-head h3 { margin: 0; font-size: 1rem; }
+      .btn-clear {
+        appearance: none;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        background: transparent;
+        color: var(--bad);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 7px 12px;
+        min-height: 36px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .btn-clear:hover { border-color: var(--bad); }
+      .btn-clear.is-armed { background: var(--bad-solid); border-color: var(--bad-solid); color: #fff; }
+      .btn-clear:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+      .best-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin: 12px 0 4px; }
+      @media (max-width: 480px) { .best-row { grid-template-columns: 1fr; } }
+      .best { background: var(--surface-2); border-radius: 12px; padding: 10px 14px; text-align: center; }
+      .best-lbl { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
+      .best-num { display: block; font-size: 1.3rem; font-weight: 800; color: var(--indigo); }
+      .stats-empty { color: var(--ink-soft); font-size: 0.9rem; margin: 8px 0 0; }
+      .history { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+      .history li {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.88rem;
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 8px 12px;
+      }
+      .history .h-mode { font-weight: 700; }
+      .history .h-score { font-weight: 800; color: var(--indigo); }
+      .history .h-date { color: var(--ink-soft); font-size: 0.82rem; }
+
+      /* Statistik di layar hasil */
+      .result-stats { margin: 0 0 20px; }
+      .result-stats .r-best { font-weight: 700; margin: 0; }
+      .result-stats .r-newbest { color: var(--good); font-weight: 800; margin: 4px 0 0; }
+      .result-stats .history { text-align: left; }
+
+      /* ---------- Result screen ---------- */
+      .result { text-align: center; }
+      .result .big-score {
+        font-size: clamp(3rem, 14vw, 4.2rem);
+        font-weight: 800;
+        line-height: 1;
+        margin: 8px 0 2px;
+        color: var(--accent);
+      }
+      .result .of { color: var(--ink-soft); font-weight: 600; }
+      .result .result-mode { color: var(--ink-soft); font-size: 0.88rem; font-weight: 600; margin: 6px 0 0; }
+      .result .verdict { font-size: 1.25rem; font-weight: 800; margin: 14px 0 4px; }
+      .result .verdict-sub { color: var(--ink-soft); margin: 0 0 22px; font-size: 0.95rem; }
+      .result .actions { display: grid; gap: 10px; }
+      .missed {
+        text-align: left;
+        margin: 0 0 22px;
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .missed h3 { margin: 0 0 8px; font-size: 0.9rem; }
+      .missed ul { margin: 0; padding-left: 18px; font-size: 0.92rem; color: var(--ink-soft); }
+      .missed li { margin-bottom: 3px; }
+      .missed .jp { color: var(--ink); font-weight: 700; }
+
+      /* ---------- Word list ---------- */
+      .wordlist { margin-top: 34px; }
+      .wordlist h2 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+      }
+      .wordlist .sub { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .word-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .word-card .w { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+      .word-card .r { font-size: 0.8rem; color: var(--ink-soft); }
+      .word-card .m { font-size: 0.92rem; font-weight: 600; color: var(--indigo); margin-top: 4px; }
+
+      /* ---------- Tabel kana terpisah (Hiragana / Katakana) ---------- */
+      .kana-subhead {
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin: 22px 0 2px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .kana-subhead .jp { color: var(--accent-dark); font-size: 1.15rem; }
+      .kana-note { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 12px; }
+
+      /* ---------- Belajar dari halaman ini ---------- */
+      .learn { margin-top: 34px; }
+      .learn h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .learn .sub { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; }
+      .learn-list { display: grid; gap: 10px; }
+      .learn-item {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .learn-item h3 { margin: 0 0 4px; font-size: 0.98rem; }
+      .learn-item p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+      .learn-item code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.85em;
+        background: var(--surface-2);
+        border-radius: 6px;
+        padding: 1px 6px;
+        color: var(--indigo);
+      }
+
+      footer {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.82rem;
+        margin-top: 36px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .progress-bar, .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="kanji-mark jp" aria-hidden="true">語</div>
+        <h1>Kuis <span class="jp">Kotoba</span> N5 &amp; N4</h1>
+        <p>Tebak kosakata bahasa Jepang level JLPT N5 dan N4 — tujuh cara main: Jepang → Indonesia, Indonesia → Jepang, ketik romaji, tebak bacaan kanji, dan tebak romaji kana (hiragana saja, katakana saja, atau campuran).</p>
+      </header>
+
+      <!-- ===== Layar mulai ===== -->
+      <section class="card" id="screen-start">
+        <div class="start-stats">
+          <div class="stat"><div class="num" id="stat-words">40</div><div class="lbl">kata di bank soal level ini</div></div>
+          <div class="stat"><div class="num">10</div><div class="lbl">soal per ronde</div></div>
+          <div class="stat"><div class="num">7</div><div class="lbl">mode kuis</div></div>
+        </div>
+        <p class="mode-label" id="level-label">Pilih level</p>
+        <div class="level-picker" role="group" aria-labelledby="level-label">
+          <button class="level-btn is-active" id="level-n5" type="button" aria-pressed="true">
+            <span class="level-name">JLPT N5 — Dasar</span>
+            <span class="level-desc">40 kata sehari-hari: benda, alam, kata kerja dasar</span>
+          </button>
+          <button class="level-btn" id="level-n4" type="button" aria-pressed="false">
+            <span class="level-name">JLPT N4 — Lanjutan</span>
+            <span class="level-desc">40 kata baru: kegiatan, masyarakat, kata sifat lanjutan</span>
+          </button>
+        </div>
+        <p class="mode-label" id="mode-label">Pilih mode kuis</p>
+        <div class="mode-picker" role="group" aria-labelledby="mode-label">
+          <button class="mode-btn is-active" id="mode-jp-id" type="button" aria-pressed="true">
+            <span class="mode-dir"><span class="jp">日本語</span> → Indonesia</span>
+            <span class="mode-desc">Lihat kata Jepang, tebak artinya</span>
+          </button>
+          <button class="mode-btn" id="mode-id-jp" type="button" aria-pressed="false">
+            <span class="mode-dir">Indonesia → <span class="jp">日本語</span></span>
+            <span class="mode-desc">Lihat arti Indonesia, tebak kata Jepangnya</span>
+          </button>
+          <button class="mode-btn" id="mode-ketik" type="button" aria-pressed="false">
+            <span class="mode-dir">Ketik Romaji</span>
+            <span class="mode-desc">Lihat kata Jepang, ketik romajinya sendiri</span>
+          </button>
+          <button class="mode-btn" id="mode-kanji" type="button" aria-pressed="false">
+            <span class="mode-dir"><span class="jp">漢字</span> Kanji</span>
+            <span class="mode-desc">Lihat kanji saja, tebak cara baca kananya</span>
+          </button>
+          <button class="mode-btn" id="mode-kana-hiragana" type="button" aria-pressed="false">
+            <span class="mode-dir"><span class="jp">ひらがな</span> Kana Hiragana</span>
+            <span class="mode-desc">Lihat hiragana saja, tebak romajinya</span>
+          </button>
+          <button class="mode-btn" id="mode-kana-katakana" type="button" aria-pressed="false">
+            <span class="mode-dir"><span class="jp">カタカナ</span> Kana Katakana</span>
+            <span class="mode-desc">Lihat katakana saja, tebak romajinya</span>
+          </button>
+          <button class="mode-btn" id="mode-kana-campuran" type="button" aria-pressed="false">
+            <span class="mode-dir"><span class="jp">かな</span> Kana Campuran</span>
+            <span class="mode-desc">Hiragana &amp; katakana dicampur — tantangan lanjutan</span>
+          </button>
+        </div>
+        <p class="mode-hint" id="mode-hint"></p>
+        <ul class="howto">
+          <li>Di mode <strong>ID → JP</strong> cara bacanya disembunyikan selama soal tampil — itu justru jawabannya. Bacaan muncul di penjelasan setelah kamu menjawab.</li>
+          <li>Di mode <strong>Ketik Romaji</strong> kamu mengetik romajinya sendiri: huruf besar/kecil bebas, spasi ekstra diabaikan, dan vokal panjang boleh ditulis <em>kyou</em> atau <em>kyo</em>.</li>
+          <li>Di mode <strong>Kanji</strong> hanya kanjinya yang tampil — tanpa kana dan tanpa romaji. Tugasmu memilih cara baca kana yang benar.</li>
+          <li>Di mode <strong>Kana</strong> muncul satu huruf kana (dari tabel 46 kana dasar) dan kamu memilih romajinya. Ada tiga pilihan: <strong>Kana Hiragana</strong> (hiragana saja), <strong>Kana Katakana</strong> (katakana saja), dan <strong>Kana Campuran</strong> (keduanya dicampur, sebagai tantangan lanjutan). Ketiga mode kana memakai tabel kana lengkap, jadi tidak tergantung level N5/N4.</li>
+          <li>Jawaban langsung dinilai: hijau kalau benar, merah kalau salah.</li>
+          <li>Soal (dan pilihan, di mode pilihan ganda) diacak setiap ronde, jadi tidak bisa dihafal urutannya.</li>
+          <li>Skor terbaik tiap level &amp; mode dan riwayat rondemu tersimpan otomatis di browser ini — rekor N5 dan N4 dicatat terpisah.</li>
+        </ul>
+        <button class="btn btn-primary" id="btn-start" type="button">Mulai Kuis</button>
+
+        <div class="stats-panel">
+          <div class="stats-head">
+            <h3>Rekor &amp; Riwayat Kamu — <span id="stats-level-label">Level N5</span></h3>
+            <button class="btn-clear" id="btn-clear-history" type="button">Hapus Riwayat</button>
+          </div>
+          <div class="best-row">
+            <div class="best"><span class="best-lbl">Terbaik · JP → ID</span><span class="best-num" id="best-jp-id">—</span></div>
+            <div class="best"><span class="best-lbl">Terbaik · ID → JP</span><span class="best-num" id="best-id-jp">—</span></div>
+            <div class="best"><span class="best-lbl">Terbaik · Ketik</span><span class="best-num" id="best-ketik">—</span></div>
+            <div class="best"><span class="best-lbl">Terbaik · Kanji</span><span class="best-num" id="best-kanji">—</span></div>
+            <div class="best"><span class="best-lbl">Terbaik · Kana Hiragana</span><span class="best-num" id="best-kana-hiragana">—</span></div>
+            <div class="best"><span class="best-lbl">Terbaik · Kana Katakana</span><span class="best-num" id="best-kana-katakana">—</span></div>
+            <div class="best"><span class="best-lbl">Terbaik · Kana Campuran</span><span class="best-num" id="best-kana-campuran">—</span></div>
+          </div>
+          <p class="stats-empty" id="stats-empty">Belum ada ronde yang tercatat. Mainkan ronde pertamamu — skor terbaik dan riwayatmu akan muncul di sini.</p>
+          <ul class="history" id="history-list"></ul>
+        </div>
+      </section>
+
+      <!-- ===== Layar kuis ===== -->
+      <section class="card hidden" id="screen-quiz" aria-live="polite">
+        <button class="btn-back" id="btn-back-quiz" type="button" aria-label="Kembali ke layar mulai dan keluar dari kuis">← Kembali</button>
+        <div class="quiz-top">
+          <span><span id="q-counter">Soal 1 dari 10</span><span class="mode-badge" id="q-mode">JP → ID</span><span class="level-badge" id="q-level">N5</span></span>
+          <span class="score-live" id="q-score">Skor: 0</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="q-progress"></div></div>
+
+        <p class="question-label" id="q-label">Apa arti kata ini?</p>
+        <p class="question-word jp" id="q-word">水</p>
+        <p class="question-reading" id="q-reading"><span class="jp" id="q-kana">みず</span><span class="romaji" id="q-romaji"> · mizu</span></p>
+
+        <div class="options" id="q-options"></div>
+
+        <div class="type-box hidden" id="type-box">
+          <label class="type-label" for="type-input">Ketik romaji kata di atas:</label>
+          <div class="type-row">
+            <input id="type-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoh: mizu" />
+            <button class="btn btn-primary" id="btn-check" type="button">Cek Jawaban</button>
+          </div>
+          <p class="type-tip">Huruf besar/kecil bebas dan spasi ekstra diabaikan. Vokal panjang boleh ditulis dua cara: <em>kyou</em> atau <em>kyo</em> — dua-duanya diterima.</p>
+        </div>
+
+        <div class="feedback" id="q-feedback" role="status"></div>
+        <div class="next-row" id="next-row">
+          <button class="btn btn-primary" id="btn-next" type="button">Soal Berikutnya →</button>
+        </div>
+      </section>
+
+      <!-- ===== Layar hasil ===== -->
+      <section class="card result hidden" id="screen-result">
+        <p class="of">Skor akhir kamu</p>
+        <p class="result-mode" id="r-mode"></p>
+        <div class="big-score"><span id="r-score">0</span><span class="of"> / 10</span></div>
+        <p class="verdict" id="r-verdict">Kerja bagus!</p>
+        <p class="verdict-sub" id="r-sub"></p>
+        <div class="result-stats">
+          <p class="r-best" id="r-best"></p>
+          <p class="r-newbest hidden" id="r-newbest">🏆 Rekor baru untuk level &amp; mode ini!</p>
+          <ul class="history" id="r-history-list"></ul>
+        </div>
+        <div class="missed hidden" id="r-missed">
+          <h3>Kata yang tadi salah — sempatkan dihafal lagi:</h3>
+          <ul id="r-missed-list"></ul>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-again" type="button">Main Lagi — Mode yang Sama</button>
+          <button class="btn btn-ghost" id="btn-change-mode" type="button">Ganti Mode</button>
+          <button class="btn btn-ghost" id="btn-review" type="button">Lihat Daftar Kata di Bawah</button>
+        </div>
+      </section>
+
+      <!-- ===== Daftar kata ===== -->
+      <section class="wordlist" id="wordlist">
+        <h2 id="wordlist-title">Daftar Kata N5</h2>
+        <p class="sub" id="wordlist-sub">Semua kata level N5 yang dipakai di kuis ini. Ganti level di atas untuk melihat daftar kata level lainnya. Hafalkan dulu di sini, lalu uji di kuisnya.</p>
+        <div class="grid" id="word-grid"></div>
+      </section>
+
+      <!-- ===== Tabel kana (terpisah: Hiragana & Katakana) ===== -->
+      <section class="wordlist" id="kanalist">
+        <h2>Tabel Kana</h2>
+        <p class="sub">46 kana dasar yang dipakai di mode Kana, sekarang dipisah jadi dua tabel supaya lebih gampang dihafal: satu tabel khusus hiragana, satu tabel khusus katakana. Bunyinya sama persis — yang beda hanya bentuk huruf dan kapan dipakai.</p>
+        <h3 class="kana-subhead"><span class="jp">ひらがな</span> Tabel Hiragana</h3>
+        <p class="kana-note">Dipakai untuk kata asli bahasa Jepang dan partikel.</p>
+        <div class="grid" id="hiragana-grid"></div>
+        <h3 class="kana-subhead"><span class="jp">カタカナ</span> Tabel Katakana</h3>
+        <p class="kana-note">Dipakai untuk kata serapan dari bahasa asing dan nama dari luar Jepang.</p>
+        <div class="grid" id="katakana-grid"></div>
+      </section>
+
+      <!-- ===== Belajar dari halaman ini ===== -->
+      <section class="learn">
+        <h2>Belajar dari Halaman Ini</h2>
+        <p class="sub">Teknik coding yang dipakai di halaman ini, dari tujuh mode kuis sampai penyimpanan skor — skill yang sama yang sedang kamu pelajari.</p>
+        <div class="learn-list">
+          <div class="learn-item">
+            <h3>1. DRY — satu mesin, dua mode</h3>
+            <p>Mode baru tidak dibuat dengan menyalin seluruh kode kuis. Fungsi <code>startQuiz()</code>, <code>answer()</code>, dan <code>showResult()</code> dipakai bersama; yang berbeda cuma tampilannya. Kalau ada bug, cukup perbaiki di satu tempat.</p>
+          </div>
+          <div class="learn-item">
+            <h3>2. Tabel konfigurasi <code>MODES</code></h3>
+            <p>Perbedaan tiap mode (label soal, badge, teks petunjuk) dikumpulkan dalam satu objek <code>MODES</code>. Mode ketik ditambahkan cukup dengan satu entri baru di tabel ini, plus kotak inputnya — tidak perlu berburu <code>if/else</code> yang tersebar.</p>
+          </div>
+          <div class="learn-item">
+            <h3>3. Simpan data, bukan teks tampilan</h3>
+            <p>Pilihan jawaban sekarang disimpan sebagai objek kata utuh (<code>{ jp, kana, romaji, id }</code>), bukan teks yang sudah diterjemahkan. Saat menggambar tombol, kode tinggal memilih bidang mana yang ditampilkan — dan pengecekan jawaban membandingkan objeknya langsung.</p>
+          </div>
+          <div class="learn-item">
+            <h3>4. State dalam satu variabel</h3>
+            <p>Mode yang aktif disimpan di variabel <code>mode</code>, dan fungsi <code>setMode()</code> adalah satu-satunya jalan untuk mengubahnya — sekaligus memperbarui tombol pemilih dan <code>aria-pressed</code>-nya, jadi tampilan tidak pernah tidak sinkron dengan state.</p>
+          </div>
+          <div class="learn-item">
+            <h3>5. Sembunyikan tanpa menggeser layout</h3>
+            <p>Di mode ID → JP, baris cara baca memakai <code>visibility: hidden</code>, bukan <code>display: none</code> — elemennya tidak terlihat, tapi ruangnya tetap ada, jadi halaman tidak melompat saat soal berganti mode.</p>
+          </div>
+          <div class="learn-item">
+            <h3>6. Menyimpan data dengan <code>localStorage</code> + JSON</h3>
+            <p>Skor terbaik dan riwayat ronde disimpan di <code>localStorage</code> browser: objek statistik diubah jadi teks dengan <code>JSON.stringify()</code> saat menyimpan, lalu dibaca kembali dengan <code>JSON.parse()</code> saat halaman dibuka. Semua akses dibungkus <code>try/catch</code> supaya kuis tetap jalan kalau penyimpanan tidak tersedia — dan karena datanya hanya tinggal di browser ini, tidak perlu backend sama sekali.</p>
+          </div>
+          <div class="learn-item">
+            <h3>7. Tombol kembali saat kuis berjalan</h3>
+            <p>Di layar kuis ada tombol <strong>← Kembali</strong> buat keluar di tengah ronde dan balik ke layar mulai. Kode di baliknya sederhana: cukup panggil lagi <code>showScreen("start")</code> yang sudah ada — tidak perlu fungsi layar baru. Ronde yang ditinggalkan juga tidak tercatat sebagai skor, karena pencatatan (<code>recordRound()</code>) hanya terjadi di layar hasil; ronde yang tidak selesai memang tidak pernah sampai ke sana.</p>
+          </div>
+          <div class="learn-item">
+            <h3>8. Menormalisasi jawaban ketikan</h3>
+            <p>Di mode ketik, jawabanmu tidak dibandingkan mentah-mentah dengan kunci jawaban. Fungsi <code>normalizeRomaji()</code> membersihkan dua-duanya dulu: huruf dijadikan kecil semua, spasi dibuang, lalu varian vokal panjang disamakan (<code>ou</code>, <code>ō</code>, dan <code>oh</code> semuanya dilipat jadi <code>o</code>) — makanya <em>kyou</em> dan <em>kyo</em> dua-duanya diterima untuk <span class="jp">今日</span>. Tombol Enter di kotak input memanggil fungsi cek yang sama dengan tombol Cek Jawaban, jadi tidak ada logika penilaian yang dobel.</p>
+          </div>
+          <div class="learn-item">
+            <h3>9. Mode Kanji &amp; Kana tanpa mesin baru</h3>
+            <p>Dua mode baru ini tidak menambah mesin kuis kedua. Mode <strong>Kanji</strong> memakai bank kata yang sama, hanya menyembunyikan baris bacaan penuh dan menampilkan pilihan dalam kana. Mode <strong>Kana</strong> memakai bank baru <code>KANA_BANK</code> (46 hiragana + 46 katakana) yang bentuk datanya sengaja disamakan dengan bank kata — <code>{ jp, kana, romaji, id }</code> — jadi <code>startQuiz()</code> tinggal memilih bank mana yang dipakai. Satu jebakan yang harus dijaga: <span class="jp">あ</span> dan <span class="jp">ア</span> bunyinya sama-sama <em>a</em>, jadi pengecoh disaring berdasarkan bunyi (<code>romaji</code> di mode Kana, <code>kana</code> di mode Kanji) supaya tidak ada dua pilihan yang sama-sama benar.</p>
+          </div>
+          <div class="learn-item">
+            <h3>12. Mode Kana dipisah jadi tiga, rekor lama dimigrasi</h3>
+            <p>Mode Kana sekarang tiga: <strong>Kana Hiragana</strong>, <strong>Kana Katakana</strong>, dan <strong>Kana Campuran</strong> (mode lama). Banknya tidak ditulis ulang — cukup disaring dari <code>KANA_BANK</code> yang sama dengan <code>filter()</code> berdasarkan bidang <code>kana</code> ("Hiragana" / "Katakana"), dan tabel kecil <code>KANA_MODE_BANKS</code> memetakan kunci mode ke banknya, sama polanya seperti <code>WORD_BANKS</code> untuk level. Karena kunci modenya beda, rekor terbaik dan riwayatnya otomatis terpisah. Satu hal yang perlu dijaga saat mengganti kunci: data lama di <code>localStorage</code> masih memakai kunci <code>"kana"</code> — jadi saat memuat, <code>loadStats()</code> memindahkan nilai <code>best[...]["kana"]</code> dan entri riwayat berlabel <code>"kana"</code> ke <code>"kana-campuran"</code>, karena soal mode lama memang campuran. Tanpa migrasi ini, rekor lamamu akan hilang begitu kunci diganti.</p>
+          </div>
+          <div class="learn-item">
+            <h3>10. Bank kata per level: satu objek, banyak daftar</h3>
+            <p>Level N4 ditambahkan tanpa menggandakan kode kuis. Semua bank kata dikumpulkan dalam satu objek <code>WORD_BANKS = { n5: [...], n4: [...] }</code>, dan variabel <code>level</code> menentukan daftar mana yang sedang dipakai — sama seperti <code>mode</code> menentukan cara mainnya. Fungsi <code>startQuiz()</code> cukup mengambil <code>WORD_BANKS[level]</code>, jadi menambah level berikutnya (misalnya N3) tinggal menambah satu daftar kata baru. Rekor juga disimpan per level <em>dan</em> per mode, supaya skor N4-mu tidak menimpa rekor N5.</p>
+          </div>
+          <div class="learn-item">
+            <h3>11. Satu data, dua tampilan: tabel kana dipisah</h3>
+            <p>Tabel kana sekarang dipisah jadi dua — khusus <span class="jp">ひらがな</span> hiragana dan khusus <span class="jp">カタカナ</span> katakana — tapi datanya tidak ikut digandakan. Sumbernya tetap satu array <code>KANA_PAIRS</code>; fungsi <code>renderKanaChart()</code> tinggal menggambar huruf pertama tiap pasangan ke grid hiragana dan huruf kedua ke grid katakana, dibantu fungsi kecil <code>makeKanaCard()</code> supaya pembuatan kartunya tidak ditulis dua kali. Pelajarannya: kalau tampilan berubah, ubah cara menggambarnya — bukan datanya.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Kuis Kotoba N5 &amp; N4 — proyek belajar HTML, CSS &amp; JavaScript. Kosakata mengikuti daftar JLPT N5 dan N4.
+      </footer>
+    </div>
+
+    <script>
+      // ===== Bank kata: kata Jepang, cara baca (kana), romaji, arti Indonesia =====
+      // Satu daftar per level, dikumpulkan di WORD_BANKS di bawah. Menambah
+      // level baru = menambah satu daftar di sini, tanpa mengubah mesin kuis.
+      var WORDS_N5 = [
+        { jp: "水", kana: "みず", romaji: "mizu", id: "air" },
+        { jp: "犬", kana: "いぬ", romaji: "inu", id: "anjing" },
+        { jp: "猫", kana: "ねこ", romaji: "neko", id: "kucing" },
+        { jp: "学校", kana: "がっこう", romaji: "gakkou", id: "sekolah" },
+        { jp: "先生", kana: "せんせい", romaji: "sensei", id: "guru" },
+        { jp: "友達", kana: "ともだち", romaji: "tomodachi", id: "teman" },
+        { jp: "本", kana: "ほん", romaji: "hon", id: "buku" },
+        { jp: "車", kana: "くるま", romaji: "kuruma", id: "mobil" },
+        { jp: "電車", kana: "でんしゃ", romaji: "densha", id: "kereta listrik" },
+        { jp: "雨", kana: "あめ", romaji: "ame", id: "hujan" },
+        { jp: "山", kana: "やま", romaji: "yama", id: "gunung" },
+        { jp: "川", kana: "かわ", romaji: "kawa", id: "sungai" },
+        { jp: "海", kana: "うみ", romaji: "umi", id: "laut" },
+        { jp: "空", kana: "そら", romaji: "sora", id: "langit" },
+        { jp: "花", kana: "はな", romaji: "hana", id: "bunga" },
+        { jp: "木", kana: "き", romaji: "ki", id: "pohon" },
+        { jp: "食べる", kana: "たべる", romaji: "taberu", id: "makan" },
+        { jp: "飲む", kana: "のむ", romaji: "nomu", id: "minum" },
+        { jp: "行く", kana: "いく", romaji: "iku", id: "pergi" },
+        { jp: "来る", kana: "くる", romaji: "kuru", id: "datang" },
+        { jp: "見る", kana: "みる", romaji: "miru", id: "melihat" },
+        { jp: "聞く", kana: "きく", romaji: "kiku", id: "mendengar" },
+        { jp: "買う", kana: "かう", romaji: "kau", id: "membeli" },
+        { jp: "読む", kana: "よむ", romaji: "yomu", id: "membaca" },
+        { jp: "書く", kana: "かく", romaji: "kaku", id: "menulis" },
+        { jp: "今日", kana: "きょう", romaji: "kyou", id: "hari ini" },
+        { jp: "明日", kana: "あした", romaji: "ashita", id: "besok" },
+        { jp: "昨日", kana: "きのう", romaji: "kinou", id: "kemarin" },
+        { jp: "朝", kana: "あさ", romaji: "asa", id: "pagi" },
+        { jp: "夜", kana: "よる", romaji: "yoru", id: "malam" },
+        { jp: "大きい", kana: "おおきい", romaji: "ookii", id: "besar" },
+        { jp: "小さい", kana: "ちいさい", romaji: "chiisai", id: "kecil" },
+        { jp: "新しい", kana: "あたらしい", romaji: "atarashii", id: "baru" },
+        { jp: "古い", kana: "ふるい", romaji: "furui", id: "tua (untuk benda)" },
+        { jp: "高い", kana: "たかい", romaji: "takai", id: "mahal" },
+        { jp: "安い", kana: "やすい", romaji: "yasui", id: "murah" },
+        { jp: "家", kana: "いえ", romaji: "ie", id: "rumah" },
+        { jp: "店", kana: "みせ", romaji: "mise", id: "toko" },
+        { jp: "駅", kana: "えき", romaji: "eki", id: "stasiun" },
+        { jp: "お金", kana: "おかね", romaji: "okane", id: "uang" }
+      ];
+
+      var WORDS_N4 = [
+        { jp: "会議", kana: "かいぎ", romaji: "kaigi", id: "rapat" },
+        { jp: "準備", kana: "じゅんび", romaji: "junbi", id: "persiapan" },
+        { jp: "連絡", kana: "れんらく", romaji: "renraku", id: "menghubungi / kontak" },
+        { jp: "相談", kana: "そうだん", romaji: "soudan", id: "konsultasi" },
+        { jp: "経験", kana: "けいけん", romaji: "keiken", id: "pengalaman" },
+        { jp: "理由", kana: "りゆう", romaji: "riyuu", id: "alasan" },
+        { jp: "予定", kana: "よてい", romaji: "yotei", id: "rencana / jadwal" },
+        { jp: "約束", kana: "やくそく", romaji: "yakusoku", id: "janji" },
+        { jp: "説明", kana: "せつめい", romaji: "setsumei", id: "penjelasan" },
+        { jp: "紹介", kana: "しょうかい", romaji: "shoukai", id: "perkenalan" },
+        { jp: "案内", kana: "あんない", romaji: "annai", id: "panduan / petunjuk" },
+        { jp: "運転", kana: "うんてん", romaji: "unten", id: "mengemudi" },
+        { jp: "事故", kana: "じこ", romaji: "jiko", id: "kecelakaan" },
+        { jp: "安全", kana: "あんぜん", romaji: "anzen", id: "aman" },
+        { jp: "危険", kana: "きけん", romaji: "kiken", id: "bahaya" },
+        { jp: "必要", kana: "ひつよう", romaji: "hitsuyou", id: "perlu / diperlukan" },
+        { jp: "自由", kana: "じゆう", romaji: "jiyuu", id: "bebas / kebebasan" },
+        { jp: "特別", kana: "とくべつ", romaji: "tokubetsu", id: "istimewa / khusus" },
+        { jp: "最近", kana: "さいきん", romaji: "saikin", id: "akhir-akhir ini" },
+        { jp: "予約", kana: "よやく", romaji: "yoyaku", id: "reservasi" },
+        { jp: "答え", kana: "こたえ", romaji: "kotae", id: "jawaban" },
+        { jp: "生活", kana: "せいかつ", romaji: "seikatsu", id: "kehidupan sehari-hari" },
+        { jp: "世界", kana: "せかい", romaji: "sekai", id: "dunia" },
+        { jp: "文化", kana: "ぶんか", romaji: "bunka", id: "budaya" },
+        { jp: "歴史", kana: "れきし", romaji: "rekishi", id: "sejarah" },
+        { jp: "社会", kana: "しゃかい", romaji: "shakai", id: "masyarakat" },
+        { jp: "政治", kana: "せいじ", romaji: "seiji", id: "politik" },
+        { jp: "経済", kana: "けいざい", romaji: "keizai", id: "ekonomi" },
+        { jp: "場合", kana: "ばあい", romaji: "baai", id: "situasi / kasus" },
+        { jp: "計画", kana: "けいかく", romaji: "keikaku", id: "rencana / proyek" },
+        { jp: "放送", kana: "ほうそう", romaji: "housou", id: "siaran" },
+        { jp: "美術館", kana: "びじゅつかん", romaji: "bijutsukan", id: "museum seni" },
+        { jp: "警察", kana: "けいさつ", romaji: "keisatsu", id: "polisi" },
+        { jp: "原因", kana: "げんいん", romaji: "genin", id: "penyebab" },
+        { jp: "挨拶", kana: "あいさつ", romaji: "aisatsu", id: "salam" },
+        { jp: "驚く", kana: "おどろく", romaji: "odoroku", id: "terkejut" },
+        { jp: "忘れ物", kana: "わすれもの", romaji: "wasuremono", id: "barang yang tertinggal" },
+        { jp: "復習", kana: "ふくしゅう", romaji: "fukushuu", id: "mengulang pelajaran" },
+        { jp: "遠慮", kana: "えんりょ", romaji: "enryo", id: "sungkan / menahan diri" },
+        { jp: "失敗", kana: "しっぱい", romaji: "shippai", id: "kegagalan" }
+      ];
+
+      // ===== Bank kana: 46 kana dasar, hiragana + katakana =====
+      // Bentuk datanya sengaja dibuat sama dengan bank kata ({ jp, kana,
+      // romaji, id }) supaya mesin kuis yang sama bisa memakainya:
+      // jp = huruf kananya, kana = jenisnya (Hiragana/Katakana),
+      // romaji & id = romaji-nya (itulah jawaban di mode Kana).
+      var KANA_PAIRS = [
+        ["あ","ア","a"],["い","イ","i"],["う","ウ","u"],["え","エ","e"],["お","オ","o"],
+        ["か","カ","ka"],["き","キ","ki"],["く","ク","ku"],["け","ケ","ke"],["こ","コ","ko"],
+        ["さ","サ","sa"],["し","シ","shi"],["す","ス","su"],["せ","セ","se"],["そ","ソ","so"],
+        ["た","タ","ta"],["ち","チ","chi"],["つ","ツ","tsu"],["て","テ","te"],["と","ト","to"],
+        ["な","ナ","na"],["に","ニ","ni"],["ぬ","ヌ","nu"],["ね","ネ","ne"],["の","ノ","no"],
+        ["は","ハ","ha"],["ひ","ヒ","hi"],["ふ","フ","fu"],["へ","ヘ","he"],["ほ","ホ","ho"],
+        ["ま","マ","ma"],["み","ミ","mi"],["む","ム","mu"],["め","メ","me"],["も","モ","mo"],
+        ["や","ヤ","ya"],["ゆ","ユ","yu"],["よ","ヨ","yo"],
+        ["ら","ラ","ra"],["り","リ","ri"],["る","ル","ru"],["れ","レ","re"],["ろ","ロ","ro"],
+        ["わ","ワ","wa"],["を","ヲ","wo"],["ん","ン","n"]
+      ];
+      var KANA_BANK = [];
+      KANA_PAIRS.forEach(function (p) {
+        KANA_BANK.push({ jp: p[0], kana: "Hiragana", romaji: p[2], id: p[2] });
+        KANA_BANK.push({ jp: p[1], kana: "Katakana", romaji: p[2], id: p[2] });
+      });
+      // Bank per mode kana: hiragana saja (46), katakana saja (46), dan
+      // campuran (92 = KANA_BANK utuh). Disaring dari KANA_BANK yang sama,
+      // jadi data kananya tidak digandakan.
+      var HIRAGANA_BANK = KANA_BANK.filter(function (x) { return x.kana === "Hiragana"; });
+      var KATAKANA_BANK = KANA_BANK.filter(function (x) { return x.kana === "Katakana"; });
+      var KANA_MODE_BANKS = {
+        "kana-hiragana": HIRAGANA_BANK,
+        "kana-katakana": KATAKANA_BANK,
+        "kana-campuran": KANA_BANK
+      };
+      function isKanaMode(m) {
+        return m === "kana-hiragana" || m === "kana-katakana" || m === "kana-campuran";
+      }
+
+      var WORD_BANKS = { "n5": WORDS_N5, "n4": WORDS_N4 };
+      var LEVELS = {
+        "n5": { badge: "N5", name: "Level N5" },
+        "n4": { badge: "N4", name: "Level N4" }
+      };
+
+      var QUESTIONS_PER_ROUND = 10;
+      var LETTERS = ["A", "B", "C", "D"];
+
+      // ===== Konfigurasi mode kuis =====
+      // Prinsip DRY: ketiga mode memakai mesin kuis yang sama (acak soal,
+      // nilai jawaban, hitung skor). Yang berbeda cuma "kulitnya" — apa yang
+      // ditampilkan sebagai soal dan apa yang jadi pilihan — dan semua
+      // perbedaan itu dikumpulkan di tabel MODES ini, bukan disebar sebagai
+      // if/else di banyak tempat.
+      var MODES = {
+        "jp-id": {
+          badge: "JP → ID",
+          label: "Apa arti kata ini?",
+          hint: "<strong>Mode JP → ID:</strong> muncul kata Jepang (kanji + cara baca), kamu memilih arti Indonesianya.",
+          resultLabel: "Mode: Jepang → Indonesia"
+        },
+        "id-jp": {
+          badge: "ID → JP",
+          label: "Apa kata Jepang untuk arti ini?",
+          hint: "<strong>Mode ID → JP:</strong> muncul arti Indonesianya, kamu memilih kata Jepang yang benar — kanji dan cara bacanya.",
+          resultLabel: "Mode: Indonesia → Jepang"
+        },
+        "ketik": {
+          badge: "Ketik",
+          label: "Ketik romaji kata ini!",
+          hint: "<strong>Mode Ketik Romaji:</strong> muncul kata Jepang (kanji + kana), kamu mengetik romajinya sendiri. Huruf besar/kecil bebas, dan vokal panjang boleh ditulis kyou atau kyo.",
+          resultLabel: "Mode: Ketik Romaji"
+        },
+        "kanji": {
+          badge: "Kanji",
+          label: "Bagaimana cara baca kanji ini?",
+          hint: "<strong>Mode Kanji:</strong> muncul kanjinya saja — kana dan romaji disembunyikan karena itulah jawabannya. Kamu memilih cara baca kana yang benar. Bank katanya mengikuti level yang dipilih (N5/N4).",
+          resultLabel: "Mode: Kanji — Tebak Cara Baca"
+        },
+        "kana-hiragana": {
+          badge: "Kana Hiragana",
+          label: "Bagaimana romaji huruf hiragana ini?",
+          hint: "<strong>Mode Kana Hiragana:</strong> muncul satu huruf hiragana dari tabel 46 kana dasar, kamu memilih romajinya. Mode ini tidak tergantung level N5/N4.",
+          resultLabel: "Mode: Kana Hiragana — Tebak Romaji"
+        },
+        "kana-katakana": {
+          badge: "Kana Katakana",
+          label: "Bagaimana romaji huruf katakana ini?",
+          hint: "<strong>Mode Kana Katakana:</strong> muncul satu huruf katakana dari tabel 46 kana dasar, kamu memilih romajinya. Mode ini tidak tergantung level N5/N4.",
+          resultLabel: "Mode: Kana Katakana — Tebak Romaji"
+        },
+        "kana-campuran": {
+          badge: "Kana Campuran",
+          label: "Bagaimana romaji huruf kana ini?",
+          hint: "<strong>Mode Kana Campuran:</strong> muncul satu huruf hiragana atau katakana dari tabel 46 kana dasar (total 92 huruf), kamu memilih romajinya. Ini mode kana yang lama — tantangan lanjutan setelah dua-duanya dikuasai. Mode ini tidak tergantung level N5/N4.",
+          resultLabel: "Mode: Kana Campuran — Tebak Romaji"
+        }
+      };
+      var MODE_KEYS = ["jp-id", "id-jp", "ketik", "kanji", "kana-hiragana", "kana-katakana", "kana-campuran"];
+
+      // Acak urutan array (Fisher–Yates), mengembalikan salinan baru.
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      // Samakan bentuk romaji sebelum dibandingkan: huruf kecil semua, tanpa
+      // spasi, dan varian vokal panjang (ou / oo / oh / huruf ber-makron)
+      // dilipat jadi satu huruf — jadi "kyou", "kyo", dan "kyō" dianggap
+      // jawaban yang sama. Dipakai untuk jawaban ketikan DAN kunci jawaban,
+      // supaya perbandingannya adil.
+      function normalizeRomaji(s) {
+        return String(s || "")
+          .toLowerCase()
+          .replace(/\s+/g, "")
+          .replace(/ō/g, "ou").replace(/ū/g, "uu")
+          .replace(/ā/g, "aa").replace(/ē/g, "ee").replace(/ī/g, "ii")
+          .replace(/oh/g, "ou")
+          .replace(/ou/g, "o").replace(/oo/g, "o")
+          .replace(/uu/g, "u").replace(/aa/g, "a")
+          .replace(/ee/g, "e").replace(/ii/g, "i");
+      }
+
+      // ===== State kuis =====
+      var level = "n5";     // level aktif: "n5" atau "n4"
+      var mode = "jp-id";   // mode aktif: "jp-id", "id-jp", atau "ketik"
+      var questions = [];   // soal ronde ini
+      var current = 0;      // indeks soal aktif
+      var score = 0;
+      var answered = false;
+      var missed = [];      // kata yang dijawab salah
+
+      // ===== Penyimpanan skor di browser (localStorage) =====
+      // Skor terbaik per mode + riwayat ronde disimpan sebagai teks JSON di
+      // localStorage, jadi tetap ada setelah halaman ditutup — tanpa backend.
+      // Semua akses dibungkus try/catch: kalau browser menolak (mode privat
+      // dan sejenisnya), kuis tetap jalan, datanya saja yang tidak tersimpan.
+      var STORAGE_KEY = "kotoba-n5-stats-v1";
+      var HISTORY_LIMIT = 10; // simpan maksimal 10 ronde terakhir
+
+      function defaultStats() {
+        return {
+          best: {
+            "n5": { "jp-id": null, "id-jp": null, "ketik": null, "kanji": null, "kana-hiragana": null, "kana-katakana": null, "kana-campuran": null },
+            "n4": { "jp-id": null, "id-jp": null, "ketik": null, "kanji": null, "kana-hiragana": null, "kana-katakana": null, "kana-campuran": null }
+          },
+          history: []
+        };
+      }
+
+      function loadStats() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultStats();
+          var data = JSON.parse(raw);
+          if (!data || !data.best || !Array.isArray(data.history)) return defaultStats();
+          // Migrasi data lama: dulu rekor disimpan rata per mode saja
+          // (best: { "jp-id": ... }) dan itu semua ronde N5 — pindahkan ke
+          // best.n5 supaya rekor lama tidak hilang saat struktur per level masuk.
+          if (!data.best.n5 && !data.best.n4) {
+            var migrated = defaultStats();
+            MODE_KEYS.forEach(function (k) {
+              if (k in data.best) migrated.best.n5[k] = data.best[k];
+            });
+            // Rekor mode "kana" lama (sebelum dipisah) = mode campuran sekarang.
+            if ("kana" in data.best) migrated.best.n5["kana-campuran"] = data.best["kana"];
+            migrated.history = data.history.map(function (h) {
+              return { level: h.level || "n5", mode: h.mode === "kana" ? "kana-campuran" : h.mode, score: h.score, total: h.total, at: h.at };
+            });
+            return migrated;
+          }
+          // Lengkapi kunci yang belum ada (mis. level/mode baru).
+          var fresh = defaultStats();
+          ["n5", "n4"].forEach(function (lv) {
+            if (!data.best[lv]) data.best[lv] = fresh.best[lv];
+            MODE_KEYS.forEach(function (k) {
+              if (!(k in data.best[lv])) data.best[lv][k] = null;
+            });
+            // Migrasi mode Kana yang dipisah: rekor mode "kana" lama adalah
+            // rekor mode campuran (soalnya memang campuran dulu), jadi
+            // pindahkan ke "kana-campuran" supaya tidak hilang.
+            if ("kana" in data.best[lv]) {
+              if (data.best[lv]["kana-campuran"] === null || data.best[lv]["kana-campuran"] === undefined) {
+                data.best[lv]["kana-campuran"] = data.best[lv]["kana"];
+              }
+              delete data.best[lv]["kana"];
+            }
+          });
+          // Entri riwayat lama yang berlabel mode "kana" juga dipindahkan
+          // ke mode campuran.
+          data.history.forEach(function (h) {
+            if (!h.level) h.level = "n5";
+            if (h.mode === "kana") h.mode = "kana-campuran";
+          });
+          return data;
+        } catch (e) {
+          return defaultStats();
+        }
+      }
+
+      function saveStats() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch (e) { /* penyimpanan tidak tersedia — abaikan */ }
+      }
+
+      var stats = loadStats();
+
+      // Catat hasil satu ronde: perbarui skor terbaik mode ini dan tambahkan
+      // entri baru di depan riwayat. Mengembalikan true kalau ini rekor baru.
+      function recordRound() {
+        var prev = stats.best[level][mode];
+        var isNewBest = prev === null || prev === undefined || score > prev;
+        if (isNewBest) stats.best[level][mode] = score;
+        stats.history.unshift({ level: level, mode: mode, score: score, total: questions.length, at: Date.now() });
+        if (stats.history.length > HISTORY_LIMIT) stats.history.length = HISTORY_LIMIT;
+        saveStats();
+        return isNewBest;
+      }
+
+      function formatBest(value) {
+        return value === null || value === undefined ? "—" : value + " / " + QUESTIONS_PER_ROUND;
+      }
+
+      function formatWhen(ts) {
+        var d = new Date(ts);
+        return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) +
+          " · " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      // Gambar sampai 5 ronde terakhir ke dalam sebuah <ul class="history">.
+      function renderHistoryInto(listEl) {
+        listEl.innerHTML = "";
+        stats.history.slice(0, 5).forEach(function (h) {
+          var li = document.createElement("li");
+          var left = document.createElement("span");
+          var modeEl = document.createElement("span");
+          modeEl.className = "h-mode";
+          modeEl.textContent = (LEVELS[h.level] ? LEVELS[h.level].badge : "N5") + " · " + (MODES[h.mode] ? MODES[h.mode].badge : h.mode);
+          var scoreEl = document.createElement("span");
+          scoreEl.className = "h-score";
+          scoreEl.textContent = h.score + "/" + h.total;
+          left.appendChild(modeEl);
+          left.appendChild(document.createTextNode(" · "));
+          left.appendChild(scoreEl);
+          var right = document.createElement("span");
+          right.className = "h-date";
+          right.textContent = formatWhen(h.at);
+          li.appendChild(left);
+          li.appendChild(right);
+          listEl.appendChild(li);
+        });
+      }
+
+      // Segarkan panel rekor & riwayat di layar mulai. Rekor yang ditampilkan
+      // adalah rekor level yang sedang dipilih; riwayat menampilkan semua level.
+      function renderStatsPanel() {
+        document.getElementById("stats-level-label").textContent = LEVELS[level].name;
+        document.getElementById("best-jp-id").textContent = formatBest(stats.best[level]["jp-id"]);
+        document.getElementById("best-id-jp").textContent = formatBest(stats.best[level]["id-jp"]);
+        document.getElementById("best-ketik").textContent = formatBest(stats.best[level]["ketik"]);
+        document.getElementById("best-kanji").textContent = formatBest(stats.best[level]["kanji"]);
+        document.getElementById("best-kana-hiragana").textContent = formatBest(stats.best[level]["kana-hiragana"]);
+        document.getElementById("best-kana-katakana").textContent = formatBest(stats.best[level]["kana-katakana"]);
+        document.getElementById("best-kana-campuran").textContent = formatBest(stats.best[level]["kana-campuran"]);
+        var hasData = stats.history.length > 0;
+        document.getElementById("stats-empty").classList.toggle("hidden", hasData);
+        document.getElementById("btn-clear-history").classList.toggle("hidden", !hasData);
+        renderHistoryInto(document.getElementById("history-list"));
+      }
+
+      var el = {
+        start: document.getElementById("screen-start"),
+        quiz: document.getElementById("screen-quiz"),
+        result: document.getElementById("screen-result"),
+        counter: document.getElementById("q-counter"),
+        scoreLive: document.getElementById("q-score"),
+        progress: document.getElementById("q-progress"),
+        modeBadge: document.getElementById("q-mode"),
+        label: document.getElementById("q-label"),
+        word: document.getElementById("q-word"),
+        reading: document.getElementById("q-reading"),
+        kana: document.getElementById("q-kana"),
+        romaji: document.getElementById("q-romaji"),
+        options: document.getElementById("q-options"),
+        feedback: document.getElementById("q-feedback"),
+        nextRow: document.getElementById("next-row"),
+        btnNext: document.getElementById("btn-next"),
+        modeHint: document.getElementById("mode-hint"),
+        resultMode: document.getElementById("r-mode"),
+        typeBox: document.getElementById("type-box"),
+        typeInput: document.getElementById("type-input"),
+        btnCheck: document.getElementById("btn-check"),
+        modeBtns: {
+          "jp-id": document.getElementById("mode-jp-id"),
+          "id-jp": document.getElementById("mode-id-jp"),
+          "ketik": document.getElementById("mode-ketik"),
+          "kanji": document.getElementById("mode-kanji"),
+          "kana-hiragana": document.getElementById("mode-kana-hiragana"),
+          "kana-katakana": document.getElementById("mode-kana-katakana"),
+          "kana-campuran": document.getElementById("mode-kana-campuran")
+        },
+        levelBtns: {
+          "n5": document.getElementById("level-n5"),
+          "n4": document.getElementById("level-n4")
+        },
+        levelBadge: document.getElementById("q-level"),
+        statWords: document.getElementById("stat-words")
+      };
+
+      // Ganti level aktif + segarkan pemilih level, jumlah kata, panel rekor,
+      // dan daftar kata di bawah — semuanya mengikuti level yang dipilih.
+      function setLevel(next) {
+        level = next;
+        Object.keys(el.levelBtns).forEach(function (key) {
+          var active = key === level;
+          el.levelBtns[key].classList.toggle("is-active", active);
+          el.levelBtns[key].setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        el.statWords.textContent = WORD_BANKS[level].length;
+        renderStatsPanel();
+        renderWordList();
+      }
+
+      // Ganti mode aktif + segarkan tampilan pemilih mode di layar mulai.
+      function setMode(next) {
+        mode = next;
+        Object.keys(el.modeBtns).forEach(function (key) {
+          var active = key === mode;
+          el.modeBtns[key].classList.toggle("is-active", active);
+          el.modeBtns[key].setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        el.modeHint.innerHTML = MODES[mode].hint;
+      }
+
+      function showScreen(name) {
+        el.start.classList.toggle("hidden", name !== "start");
+        el.quiz.classList.toggle("hidden", name !== "quiz");
+        el.result.classList.toggle("hidden", name !== "result");
+      }
+
+      function startQuiz() {
+        // Mode kana memakai bank kananya sendiri (hiragana saja, katakana
+        // saja, atau campuran — tidak tergantung level); mode lain memakai
+        // bank kata level yang dipilih.
+        var bank = isKanaMode(mode) ? KANA_MODE_BANKS[mode] : WORD_BANKS[level];
+        // Pilihan disimpan sebagai objek kata utuh (bukan teks), supaya satu
+        // pembuat soal ini bisa melayani tiga mode: renderQuestion() tinggal
+        // memutuskan bidang mana yang ditampilkan (id untuk JP→ID, jp+kana
+        // untuk ID→JP) dan answer() membandingkan objeknya langsung.
+        questions = shuffle(bank).slice(0, QUESTIONS_PER_ROUND).map(function (w) {
+          // 3 pengecoh acak dari kata lain di bank yang sama + jawaban benar.
+          // Di mode Kana/Kanji pengecoh harus beda bunyi dari jawaban:
+          // あ dan ア sama-sama dibaca "a", jadi tanpa saringan ini bisa
+          // muncul dua pilihan yang bunyinya sama tapi salah satunya
+          // dianggap salah.
+          var keyOf = isKanaMode(mode) ? function (x) { return x.romaji; }
+            : mode === "kanji" ? function (x) { return x.kana; }
+            : null;
+          var pool = bank.filter(function (x) { return x !== w && (!keyOf || keyOf(x) !== keyOf(w)); });
+          if (keyOf) {
+            var seen = {};
+            pool = pool.filter(function (x) {
+              if (seen[keyOf(x)]) return false;
+              seen[keyOf(x)] = true;
+              return true;
+            });
+          }
+          var distractors = shuffle(pool).slice(0, 3);
+          return { word: w, options: shuffle(distractors.concat([w])) };
+        });
+        current = 0;
+        score = 0;
+        missed = [];
+        showScreen("quiz");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        var q = questions[current];
+        var cfg = MODES[mode];
+        answered = false;
+        el.counter.textContent = "Soal " + (current + 1) + " dari " + questions.length;
+        el.scoreLive.textContent = "Skor: " + score;
+        el.progress.style.width = (current / questions.length * 100) + "%";
+        el.modeBadge.textContent = cfg.badge;
+        el.levelBadge.textContent = LEVELS[level].badge;
+        el.label.textContent = cfg.label;
+
+        if (mode === "id-jp") {
+          // Soal = arti Indonesia. Baris bacaan disembunyikan (isinya jawaban),
+          // tapi tingginya dipertahankan supaya tata letak tidak melompat.
+          el.word.textContent = q.word.id;
+          el.word.classList.add("is-id");
+          el.word.classList.remove("jp");
+          el.reading.classList.add("is-hidden");
+          el.reading.classList.remove("hide-romaji");
+        } else if (mode === "kanji") {
+          // Soal = kanji SAJA. Kana + romaji adalah jawabannya, jadi baris
+          // bacaan disembunyikan penuh (tingginya tetap dipertahankan).
+          el.word.textContent = q.word.jp;
+          el.word.classList.remove("is-id");
+          el.word.classList.add("jp");
+          el.reading.classList.add("is-hidden");
+          el.reading.classList.remove("hide-romaji");
+        } else if (isKanaMode(mode)) {
+          // Soal = satu huruf kana (hiragana, katakana, atau campuran,
+          // tergantung mode). Baris bacaan hanya menampilkan jenisnya
+          // (Hiragana/Katakana) — romaji disembunyikan karena itu jawabannya.
+          el.word.textContent = q.word.jp;
+          el.word.classList.remove("is-id");
+          el.word.classList.add("jp");
+          el.reading.classList.remove("is-hidden");
+          el.reading.classList.add("hide-romaji");
+          el.kana.textContent = q.word.kana;
+        } else if (mode === "ketik") {
+          // Soal = kata Jepang. Kana tetap tampil, tapi romaji disembunyikan —
+          // romaji-lah yang harus diketik pemain.
+          el.word.textContent = q.word.jp;
+          el.word.classList.remove("is-id");
+          el.word.classList.add("jp");
+          el.reading.classList.remove("is-hidden");
+          el.reading.classList.add("hide-romaji");
+          el.kana.textContent = q.word.kana;
+        } else {
+          el.word.textContent = q.word.jp;
+          el.word.classList.remove("is-id");
+          el.word.classList.add("jp");
+          el.reading.classList.remove("is-hidden");
+          el.reading.classList.remove("hide-romaji");
+          el.kana.textContent = q.word.kana;
+          el.romaji.textContent = " · " + q.word.romaji;
+        }
+
+        // Mode ketik memakai kotak input; dua mode lain memakai tombol pilihan.
+        var isType = mode === "ketik";
+        el.options.classList.toggle("hidden", isType);
+        el.typeBox.classList.toggle("hidden", !isType);
+        if (isType) {
+          el.typeInput.value = "";
+          el.typeInput.disabled = false;
+          el.typeInput.classList.remove("is-correct", "is-wrong");
+          el.btnCheck.disabled = false;
+        }
+
+        el.feedback.className = "feedback";
+        el.feedback.innerHTML = "";
+        el.nextRow.classList.remove("show");
+        el.options.innerHTML = "";
+
+        q.options.forEach(function (optWord, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option";
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = LETTERS[i];
+          var label = document.createElement("span");
+          if (mode === "id-jp") {
+            // Pilihan = kata Jepang: kanji besar, kana kecil di bawahnya.
+            var main = document.createElement("span");
+            main.className = "opt-main jp";
+            main.textContent = optWord.jp;
+            var sub = document.createElement("span");
+            sub.className = "opt-sub jp";
+            sub.textContent = optWord.kana;
+            label.appendChild(main);
+            label.appendChild(sub);
+          } else if (mode === "kanji") {
+            // Pilihan = cara baca kana saja (tanpa romaji, supaya tetap menebak).
+            label.className = "jp";
+            label.textContent = optWord.kana;
+          } else if (isKanaMode(mode)) {
+            // Pilihan = romaji huruf kana (id pada data kana = romajinya).
+            label.textContent = optWord.id;
+          } else {
+            label.textContent = optWord.id;
+          }
+          btn.appendChild(letter);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () { answer(btn, optWord); });
+          el.options.appendChild(btn);
+        });
+
+        if (isType) el.typeInput.focus();
+      }
+
+      function answer(btn, chosenWord) {
+        if (answered) return;
+        answered = true;
+        var q = questions[current];
+        var correct = chosenWord === q.word;
+
+        var buttons = el.options.querySelectorAll(".option");
+        buttons.forEach(function (b, i) {
+          b.disabled = true;
+          if (q.options[i] === q.word) b.classList.add("is-correct");
+          else if (b === btn) b.classList.add("is-wrong");
+          else b.classList.add("is-dim");
+        });
+
+        // Kalimat penjelasan selalu menampilkan pasangan lengkapnya supaya
+        // tetap belajar dua arah. Di mode Kana pasangannya adalah huruf +
+        // jenisnya + romaji; di mode lain kanji, kana, romaji, dan arti.
+        var fact;
+        if (isKanaMode(mode)) {
+          fact = "<span class=\"jp\">" + q.word.jp + "</span> adalah huruf " + q.word.kana + " dan dibaca \"" + q.word.romaji + "\".";
+        } else if (mode === "kanji") {
+          fact = "<span class=\"jp\">" + q.word.jp + "</span> dibaca <span class=\"jp\">" + q.word.kana + "</span> (" + q.word.romaji + ") dan artinya \"" + q.word.id + "\".";
+        } else {
+          fact = "<span class=\"jp\">" + q.word.jp + "</span> (" + q.word.kana + " · " + q.word.romaji + ") artinya \"" + q.word.id + "\".";
+        }
+        if (correct) {
+          score++;
+          el.feedback.className = "feedback show good";
+          el.feedback.innerHTML = "<strong>Benar! 🎉</strong>" + fact;
+        } else {
+          missed.push(q.word);
+          el.feedback.className = "feedback show bad";
+          el.feedback.innerHTML = "<strong>Belum tepat.</strong>Jawaban yang benar: " + fact;
+        }
+        el.scoreLive.textContent = "Skor: " + score;
+        el.progress.style.width = ((current + 1) / questions.length * 100) + "%";
+        el.btnNext.textContent = current === questions.length - 1 ? "Lihat Hasil →" : "Soal Berikutnya →";
+        el.nextRow.classList.add("show");
+        el.btnNext.focus();
+      }
+
+      // Penilaian untuk mode ketik: romaji yang diketik dibandingkan dengan
+      // kunci setelah dua-duanya dinormalisasi (lihat normalizeRomaji), jadi
+      // perbedaan huruf besar/kecil, spasi, dan cara menulis vokal panjang
+      // tidak membuat jawaban yang benar terasa salah.
+      function answerTyped() {
+        if (answered) return;
+        var typed = el.typeInput.value;
+        if (!typed.trim()) { el.typeInput.focus(); return; } // masih kosong: belum dihitung jawaban
+        answered = true;
+        var q = questions[current];
+        var correct = normalizeRomaji(typed) === normalizeRomaji(q.word.romaji);
+
+        el.typeInput.disabled = true;
+        el.btnCheck.disabled = true;
+        el.typeInput.classList.add(correct ? "is-correct" : "is-wrong");
+
+        var fact = "<span class=\"jp\">" + q.word.jp + "</span> (" + q.word.kana + " · " + q.word.romaji + ") artinya \"" + q.word.id + "\".";
+        if (correct) {
+          score++;
+          el.feedback.className = "feedback show good";
+          el.feedback.innerHTML = "<strong>Benar! 🎉</strong>" + fact;
+        } else {
+          missed.push(q.word);
+          el.feedback.className = "feedback show bad";
+          el.feedback.innerHTML = "<strong>Belum tepat.</strong>Romaji yang benar: " + fact;
+        }
+        el.scoreLive.textContent = "Skor: " + score;
+        el.progress.style.width = ((current + 1) / questions.length * 100) + "%";
+        el.btnNext.textContent = current === questions.length - 1 ? "Lihat Hasil →" : "Soal Berikutnya →";
+        el.nextRow.classList.add("show");
+        el.btnNext.focus();
+      }
+
+      function nextQuestion() {
+        current++;
+        if (current >= questions.length) showResult();
+        else renderQuestion();
+      }
+
+      function showResult() {
+        showScreen("result");
+        // Simpan ronde ini dulu (skor terbaik + riwayat), baru tampilkan.
+        var isNewBest = recordRound();
+        el.resultMode.textContent = (isKanaMode(mode) ? "Tabel Kana" : LEVELS[level].name) + " · " + MODES[mode].resultLabel;
+        document.getElementById("r-best").textContent =
+          "Skor terbaikmu di level & mode ini: " + stats.best[level][mode] + " / " + questions.length;
+        document.getElementById("r-newbest").classList.toggle("hidden", !isNewBest);
+        renderHistoryInto(document.getElementById("r-history-list"));
+        renderStatsPanel();
+        document.getElementById("r-score").textContent = score;
+        var verdict, sub;
+        if (score === 10) {
+          verdict = "Sempurna! 🏆";
+          sub = "すごい! Kamu menguasai semua kata di ronde ini.";
+        } else if (score >= 8) {
+          verdict = "Kerja bagus! 🎉";
+          sub = "Sedikit lagi sempurna. Kata yang masih salah bisa dihafal dari daftar di bawah.";
+        } else if (score >= 5) {
+          verdict = "Lumayan, terus latihan! 💪";
+          sub = "Setengah jalan. Coba hafalkan dulu daftar katanya, lalu main lagi.";
+        } else {
+          verdict = "Tidak apa-apa, namanya juga belajar 🌱";
+          sub = "Lihat daftar kata di bawah sebentar, lalu coba lagi — pasti naik skornya.";
+        }
+        document.getElementById("r-verdict").textContent = verdict;
+        document.getElementById("r-sub").textContent = sub;
+
+        var box = document.getElementById("r-missed");
+        box.querySelector("h3").textContent = isKanaMode(mode)
+          ? "Huruf yang tadi salah — sempatkan dihafal lagi:"
+          : "Kata yang tadi salah — sempatkan dihafal lagi:";
+        var list = document.getElementById("r-missed-list");
+        list.innerHTML = "";
+        if (missed.length > 0) {
+          box.classList.remove("hidden");
+          missed.forEach(function (w) {
+            var li = document.createElement("li");
+            li.innerHTML = "<span class=\"jp\"></span> ";
+            li.querySelector(".jp").textContent = w.jp;
+            if (isKanaMode(mode)) {
+              li.appendChild(document.createTextNode("(" + w.kana + ") dibaca \"" + w.romaji + "\""));
+            } else {
+              li.appendChild(document.createTextNode("(" + w.romaji + ") = " + w.id));
+            }
+            list.appendChild(li);
+          });
+        } else {
+          box.classList.add("hidden");
+        }
+      }
+
+      // ===== Daftar kata di bawah kuis =====
+      // Digambar ulang setiap kali level berganti, dari bank kata level itu.
+      function renderWordList() {
+        document.getElementById("wordlist-title").textContent = "Daftar Kata " + LEVELS[level].badge;
+        document.getElementById("wordlist-sub").textContent =
+          "Semua kata " + LEVELS[level].name + " yang dipakai di kuis ini. Ganti level di atas untuk melihat daftar kata level lainnya. Hafalkan dulu di sini, lalu uji di kuisnya.";
+        var grid = document.getElementById("word-grid");
+        grid.innerHTML = "";
+        WORD_BANKS[level].forEach(function (w) {
+          var card = document.createElement("div");
+          card.className = "word-card";
+          var wEl = document.createElement("div");
+          wEl.className = "w jp";
+          wEl.textContent = w.jp;
+          var rEl = document.createElement("div");
+          rEl.className = "r";
+          rEl.innerHTML = "<span class=\"jp\"></span> · ";
+          rEl.querySelector(".jp").textContent = w.kana;
+          rEl.appendChild(document.createTextNode(w.romaji));
+          var mEl = document.createElement("div");
+          mEl.className = "m";
+          mEl.textContent = w.id;
+          card.appendChild(wEl);
+          card.appendChild(rEl);
+          card.appendChild(mEl);
+          grid.appendChild(card);
+        });
+      }
+
+      // ===== Tabel kana di bawah kuis =====
+      // Digambar sekali dari KANA_PAIRS, tapi sekarang dipisah jadi dua
+      // tabel: hiragana (p[0]) masuk ke grid hiragana, katakana (p[1])
+      // masuk ke grid katakana, romaji-nya (p[2]) sama untuk keduanya.
+      // Datanya tetap satu sumber (KANA_PAIRS) — yang dipisah cuma
+      // tampilannya, jadi tidak ada data yang diduplikasi.
+      function makeKanaCard(glyph, romaji) {
+        var card = document.createElement("div");
+        card.className = "word-card";
+        var wEl = document.createElement("div");
+        wEl.className = "w jp";
+        wEl.textContent = glyph;
+        var mEl = document.createElement("div");
+        mEl.className = "m";
+        mEl.textContent = romaji;
+        card.appendChild(wEl);
+        card.appendChild(mEl);
+        return card;
+      }
+
+      function renderKanaChart() {
+        var hGrid = document.getElementById("hiragana-grid");
+        var kGrid = document.getElementById("katakana-grid");
+        if (!hGrid || !kGrid) return;
+        hGrid.innerHTML = "";
+        kGrid.innerHTML = "";
+        KANA_PAIRS.forEach(function (p) {
+          hGrid.appendChild(makeKanaCard(p[0], p[2]));
+          kGrid.appendChild(makeKanaCard(p[1], p[2]));
+        });
+      }
+
+      // ===== Tombol-tombol =====
+      Object.keys(el.levelBtns).forEach(function (key) {
+        el.levelBtns[key].addEventListener("click", function () { setLevel(key); });
+      });
+      Object.keys(el.modeBtns).forEach(function (key) {
+        el.modeBtns[key].addEventListener("click", function () { setMode(key); });
+      });
+      setMode("jp-id"); // mode awal + isi teks petunjuk mode
+      setLevel("n5"); // level awal + gambar panel rekor & daftar kata N5
+      renderKanaChart(); // gambar tabel kana sekali (tidak tergantung level)
+      document.getElementById("btn-start").addEventListener("click", startQuiz);
+      el.btnCheck.addEventListener("click", answerTyped);
+      el.typeInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") answerTyped();
+      });
+
+      // ===== Tombol hapus riwayat =====
+      // Dua langkah, tanpa kotak dialog bawaan browser: klik pertama
+      // "mempersenjatai" tombol,
+      // klik kedua dalam 3 detik benar-benar menghapus. Kalau dibiarkan,
+      // tombol kembali seperti semula.
+      var clearArmed = false;
+      var clearTimer = null;
+      var btnClear = document.getElementById("btn-clear-history");
+      function resetClearButton() {
+        clearArmed = false;
+        btnClear.textContent = "Hapus Riwayat";
+        btnClear.classList.remove("is-armed");
+        if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
+      }
+      btnClear.addEventListener("click", function () {
+        if (!clearArmed) {
+          clearArmed = true;
+          btnClear.textContent = "Yakin? Klik lagi untuk menghapus";
+          btnClear.classList.add("is-armed");
+          clearTimer = setTimeout(resetClearButton, 3000);
+          return;
+        }
+        stats = defaultStats();
+        saveStats();
+        renderStatsPanel();
+        resetClearButton();
+      });
+      // Tombol kembali di layar kuis: keluar dari ronde yang sedang berjalan
+      // dan balik ke layar mulai. Ronde yang ditinggalkan di tengah jalan
+      // TIDAK dicatat ke rekor & riwayat — recordRound() hanya dipanggil
+      // dari showResult(), jadi cukup tampilkan lagi layar mulai.
+      document.getElementById("btn-back-quiz").addEventListener("click", function () {
+        showScreen("start");
+        renderStatsPanel();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("btn-again").addEventListener("click", startQuiz);
+      document.getElementById("btn-change-mode").addEventListener("click", function () {
+        showScreen("start");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      el.btnNext.addEventListener("click", nextQuestion);
+      document.getElementById("btn-review").addEventListener("click", function () {
+        document.getElementById("wordlist").scrollIntoView({ behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
