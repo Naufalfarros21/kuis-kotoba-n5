@@ -29,7 +29,30 @@ Kuis kosakata bahasa Jepang (JLPT N5 & N4) yang bisa dimainkan langsung di brows
 
 ## Teknologi
 
-Satu file `index.html` saja — HTML, CSS, dan JavaScript, tanpa framework dan tanpa dependensi eksternal. Data kata dan kana tertulis langsung di dalam file sebagai data JavaScript.
+HTML, CSS, dan JavaScript biasa — tanpa framework, tanpa build step, dan tanpa dependensi eksternal (selain font Google yang dimuat dari CDN). Cukup buka `index.html` di browser, atau jalankan server statis apa saja dari folder ini.
+
+Sejak v2, kode dipisah per tanggung jawab (separation of concerns) supaya tiap file gampang dibaca dan diubah sendiri-sendiri:
+
+```
+kuis-kotoba-n5/
+├── index.html        # markup saja: struktur layar mulai, kuis, hasil,
+│                     # daftar kata, tabel kana, dan "Belajar dari Halaman Ini"
+├── css/
+│   └── style.css     # semua gaya: token warna terang/gelap (:root),
+│                     # komponen (kartu, tombol, badge, opsi jawaban),
+│                     # dan perbaikan kontras (WCAG AA)
+├── js/
+│   ├── data.js       # HANYA DATA: WORDS_N5 (40 kata), WORDS_N4 (40 kata),
+│   │                 # KANA_PAIRS (46 pasang hiragana-katakana), plus bank
+│   │                 # turunannya (KANA_BANK, WORD_BANKS, ...). Tanpa logika.
+│   └── app.js        # semua logika: mesin kuis, tabel konfigurasi MODES,
+│                     # skor di localStorage + migrasi data lama, render layar,
+│                     # dan penilaian mode ketik (toleran vokal panjang).
+├── README.md
+└── LICENSE
+```
+
+Urutan muat di `index.html`: `js/data.js` dulu, baru `js/app.js` — karena `app.js` memakai variabel global dari `data.js` (misalnya `WORDS_N5` dan `WORD_BANKS`). Menambah level baru (misalnya N3) tinggal menambah satu daftar kata di `data.js` dan satu entri di `WORD_BANKS`; menambah mode baru tinggal menambah satu entri di tabel `MODES` pada `app.js` — mesin kuisnya tidak perlu diubah.
 
 ## Lisensi
 
