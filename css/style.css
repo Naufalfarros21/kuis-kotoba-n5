@@ -6,6 +6,7 @@
 /* Aturan dasar: target sentuh yang nyaman dan ruang aman bawah. */
 button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    
 
 :root {
   --bg: #f4f5fa;
@@ -69,9 +70,16 @@ body {
 .jp { font-family: "Noto Sans JP", "Plus Jakarta Sans", sans-serif; }
 
 .wrap {
-  max-width: 680px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 28px 18px 48px;
+}
+/* Kartu kuis & hasil tetap sempit (680px) dan terpusat supaya soal
+   tetap fokus; daftar kata dan tabel kana memakai lebar penuh. */
+#screen-quiz, #screen-result {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ---------- Header ---------- */
@@ -114,20 +122,25 @@ body {
 
 /* ---------- Start screen ---------- */
 .start-stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  flex-wrap: wrap;
   margin: 18px 0 22px;
 }
 .stat {
-  flex: 1 1 120px;
   background: var(--surface-2);
   border-radius: 12px;
   padding: 12px 14px;
   text-align: center;
 }
 .stat .num { font-size: 1.35rem; font-weight: 800; color: var(--indigo); }
-.stat .lbl { font-size: 0.8rem; color: var(--ink-soft); }
+.stat .lbl { font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
+/* Di HP ketiganya tetap 3 kolom kecil sejajar, label satu baris. */
+@media (max-width: 480px) {
+  .stat { padding: 10px 6px; }
+  .stat .num { font-size: 1.2rem; }
+  .stat .lbl { font-size: 0.72rem; }
+}
 .howto { margin: 0 0 22px; padding-left: 20px; color: var(--ink-soft); font-size: 0.95rem; }
 .howto li { margin-bottom: 4px; }
 
@@ -155,6 +168,10 @@ body {
 .level-btn .level-name { display: block; font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
 .level-btn .level-desc { display: block; font-size: 0.82rem; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
 .level-btn.is-active { border-color: var(--indigo); background: var(--indigo-soft); }
+/* Di HP kartu level menumpuk 1 kolom supaya tidak terlalu tinggi. */
+@media (max-width: 480px) {
+  .level-picker { grid-template-columns: 1fr; }
+}
 .level-btn.is-active .level-name { color: var(--indigo); }
 .level-badge {
   display: inline-block;
@@ -178,13 +195,13 @@ body {
 }
 .mode-picker {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-bottom: 14px;
 }
-@media (max-width: 760px) {
-  .mode-picker { grid-template-columns: 1fr 1fr; }
-}
+/* 7 mode: 3 baris × 2 kolom, tombol ke-7 membentang penuh supaya
+   tidak ada kartu yatim yang sempit/sendiri. */
+.mode-picker .mode-btn:last-child { grid-column: 1 / -1; }
 @media (max-width: 560px) {
   .mode-picker { grid-template-columns: 1fr; }
 }
@@ -250,7 +267,7 @@ body {
   border: 1.5px solid var(--line);
   border-radius: 10px;
   padding: 7px 12px;
-  min-height: 36px;
+  min-height: 44px;
   cursor: pointer;
   margin-bottom: 16px;
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -427,15 +444,18 @@ body {
   border: 1.5px solid var(--line);
   border-radius: 10px;
   padding: 7px 12px;
-  min-height: 36px;
+  min-height: 44px;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .btn-clear:hover { border-color: var(--bad); }
 .btn-clear.is-armed { background: var(--bad-solid); border-color: var(--bad-solid); color: #fff; }
 .btn-clear:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
-.best-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin: 12px 0 4px; }
-@media (max-width: 480px) { .best-row { grid-template-columns: 1fr; } }
+/* 7 rekor: di desktop semua 7 sejajar dalam satu baris; di HP 2 kolom
+   (3 baris + 1) dengan lebar kolom tetap supaya tidak ada kartu yatim
+   yang melebar sendirian. */
+.best-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 12px 0 4px; }
+@media (max-width: 860px) { .best-row { grid-template-columns: 1fr 1fr; } }
 .best { background: var(--surface-2); border-radius: 12px; padding: 10px 14px; text-align: center; }
 .best-lbl { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
 .best-num { display: block; font-size: 1.3rem; font-weight: 800; color: var(--indigo); }
@@ -523,6 +543,15 @@ body {
 }
 .kana-subhead .jp { color: var(--accent-dark); font-size: 1.15rem; }
 .kana-note { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 12px; }
+/* Grid kana punya kelas sendiri: isinya cuma satu huruf + romaji,
+   jadi kartunya jauh lebih kecil daripada kartu kata — 6 kolom di
+   desktop, 3 kolom di HP. */
+.grid.kana-grid { grid-template-columns: repeat(6, 1fr); }
+.grid.kana-grid .word-card { text-align: center; padding: 10px 6px; }
+.grid.kana-grid .word-card .w { font-size: 1.45rem; }
+@media (max-width: 480px) {
+  .grid.kana-grid { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* ---------- Belajar dari halaman ini ---------- */
 .learn { margin-top: 34px; }
@@ -556,3 +585,4 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .progress-bar, .btn { transition: none; }
 }
+    

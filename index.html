@@ -25,7 +25,7 @@
       <!-- ===== Layar mulai ===== -->
       <section class="card" id="screen-start">
         <div class="start-stats">
-          <div class="stat"><div class="num" id="stat-words">40</div><div class="lbl">kata di bank soal level ini</div></div>
+          <div class="stat"><div class="num" id="stat-words">40</div><div class="lbl">kata di bank</div></div>
           <div class="stat"><div class="num">10</div><div class="lbl">soal per ronde</div></div>
           <div class="stat"><div class="num">7</div><div class="lbl">mode kuis</div></div>
         </div>
@@ -168,10 +168,10 @@
         <p class="sub">46 kana dasar yang dipakai di mode Kana, sekarang dipisah jadi dua tabel supaya lebih gampang dihafal: satu tabel khusus hiragana, satu tabel khusus katakana. Bunyinya sama persis — yang beda hanya bentuk huruf dan kapan dipakai.</p>
         <h3 class="kana-subhead"><span class="jp">ひらがな</span> Tabel Hiragana</h3>
         <p class="kana-note">Dipakai untuk kata asli bahasa Jepang dan partikel.</p>
-        <div class="grid" id="hiragana-grid"></div>
+        <div class="grid kana-grid" id="hiragana-grid"></div>
         <h3 class="kana-subhead"><span class="jp">カタカナ</span> Tabel Katakana</h3>
         <p class="kana-note">Dipakai untuk kata serapan dari bahasa asing dan nama dari luar Jepang.</p>
-        <div class="grid" id="katakana-grid"></div>
+        <div class="grid kana-grid" id="katakana-grid"></div>
       </section>
 
       <!-- ===== Belajar dari halaman ini ===== -->
@@ -216,16 +216,16 @@
             <p>Dua mode baru ini tidak menambah mesin kuis kedua. Mode <strong>Kanji</strong> memakai bank kata yang sama, hanya menyembunyikan baris bacaan penuh dan menampilkan pilihan dalam kana. Mode <strong>Kana</strong> memakai bank baru <code>KANA_BANK</code> (46 hiragana + 46 katakana) yang bentuk datanya sengaja disamakan dengan bank kata — <code>{ jp, kana, romaji, id }</code> — jadi <code>startQuiz()</code> tinggal memilih bank mana yang dipakai. Satu jebakan yang harus dijaga: <span class="jp">あ</span> dan <span class="jp">ア</span> bunyinya sama-sama <em>a</em>, jadi pengecoh disaring berdasarkan bunyi (<code>romaji</code> di mode Kana, <code>kana</code> di mode Kanji) supaya tidak ada dua pilihan yang sama-sama benar.</p>
           </div>
           <div class="learn-item">
-            <h3>12. Mode Kana dipisah jadi tiga, rekor lama dimigrasi</h3>
-            <p>Mode Kana sekarang tiga: <strong>Kana Hiragana</strong>, <strong>Kana Katakana</strong>, dan <strong>Kana Campuran</strong> (mode lama). Banknya tidak ditulis ulang — cukup disaring dari <code>KANA_BANK</code> yang sama dengan <code>filter()</code> berdasarkan bidang <code>kana</code> ("Hiragana" / "Katakana"), dan tabel kecil <code>KANA_MODE_BANKS</code> memetakan kunci mode ke banknya, sama polanya seperti <code>WORD_BANKS</code> untuk level. Karena kunci modenya beda, rekor terbaik dan riwayatnya otomatis terpisah. Satu hal yang perlu dijaga saat mengganti kunci: data lama di <code>localStorage</code> masih memakai kunci <code>"kana"</code> — jadi saat memuat, <code>loadStats()</code> memindahkan nilai <code>best[...]["kana"]</code> dan entri riwayat berlabel <code>"kana"</code> ke <code>"kana-campuran"</code>, karena soal mode lama memang campuran. Tanpa migrasi ini, rekor lamamu akan hilang begitu kunci diganti.</p>
-          </div>
-          <div class="learn-item">
             <h3>10. Bank kata per level: satu objek, banyak daftar</h3>
             <p>Level N4 ditambahkan tanpa menggandakan kode kuis. Semua bank kata dikumpulkan dalam satu objek <code>WORD_BANKS = { n5: [...], n4: [...] }</code>, dan variabel <code>level</code> menentukan daftar mana yang sedang dipakai — sama seperti <code>mode</code> menentukan cara mainnya. Fungsi <code>startQuiz()</code> cukup mengambil <code>WORD_BANKS[level]</code>, jadi menambah level berikutnya (misalnya N3) tinggal menambah satu daftar kata baru. Rekor juga disimpan per level <em>dan</em> per mode, supaya skor N4-mu tidak menimpa rekor N5.</p>
           </div>
           <div class="learn-item">
             <h3>11. Satu data, dua tampilan: tabel kana dipisah</h3>
             <p>Tabel kana sekarang dipisah jadi dua — khusus <span class="jp">ひらがな</span> hiragana dan khusus <span class="jp">カタカナ</span> katakana — tapi datanya tidak ikut digandakan. Sumbernya tetap satu array <code>KANA_PAIRS</code>; fungsi <code>renderKanaChart()</code> tinggal menggambar huruf pertama tiap pasangan ke grid hiragana dan huruf kedua ke grid katakana, dibantu fungsi kecil <code>makeKanaCard()</code> supaya pembuatan kartunya tidak ditulis dua kali. Pelajarannya: kalau tampilan berubah, ubah cara menggambarnya — bukan datanya.</p>
+          </div>
+<div class="learn-item">
+            <h3>12. Mode Kana dipisah jadi tiga, rekor lama dimigrasi</h3>
+            <p>Mode Kana sekarang tiga: <strong>Kana Hiragana</strong>, <strong>Kana Katakana</strong>, dan <strong>Kana Campuran</strong> (mode lama). Banknya tidak ditulis ulang — cukup disaring dari <code>KANA_BANK</code> yang sama dengan <code>filter()</code> berdasarkan bidang <code>kana</code> ("Hiragana" / "Katakana"), dan tabel kecil <code>KANA_MODE_BANKS</code> memetakan kunci mode ke banknya, sama polanya seperti <code>WORD_BANKS</code> untuk level. Karena kunci modenya beda, rekor terbaik dan riwayatnya otomatis terpisah. Satu hal yang perlu dijaga saat mengganti kunci: data lama di <code>localStorage</code> masih memakai kunci <code>"kana"</code> — jadi saat memuat, <code>loadStats()</code> memindahkan nilai <code>best[...]["kana"]</code> dan entri riwayat berlabel <code>"kana"</code> ke <code>"kana-campuran"</code>, karena soal mode lama memang campuran. Tanpa migrasi ini, rekor lamamu akan hilang begitu kunci diganti.</p>
           </div>
         </div>
       </section>
